@@ -70,10 +70,17 @@ metadata contract is `examples/structured_scene/hinge_metadata.schema.json`.
 
 ## 6. Run screened virtual rollouts
 
-Implement simulator-specific adapters for `run_closed_loop_expansion`. Each
-candidate must record its seed, active checkpoint, source episode, sampled
-state, automatic-check values, manual-review decision, and rejection reason.
-Only accepted episodes are passed to the incremental trainer.
+Implement simulator-specific adapters for `run_closed_loop_expansion`. Pass the
+selection made by the operator during virtual recording together with the
+measurements for the candidate trajectory. Only selected samples meeting the
+automatic checks are passed to the incremental trainer. The selection flag is
+not a request for another human decision after the automatic checks.
+
+For the reported experiment, candidates and retained samples were counted by
+task, method, round and seed. Criterion-specific rates are diagnostics, not a
+partition of the unretained candidates. Per-candidate logging by a new adapter
+can support a future stage-by-stage or workload analysis; it does not reconstruct
+such a history for the reported runs.
 
 The policy returns an action chunk of length \(H\). The rollout adapter executes
 the first eight actions, acquires a new observation, and requests a new action

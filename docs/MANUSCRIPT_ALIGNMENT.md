@@ -1,6 +1,6 @@
 # Manuscript-to-Repository Alignment
 
-Alignment target: Neurocomputing manuscript v43, dated 2026-07-25.
+Manuscript: *Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation*.
 
 | Manuscript item | Repository evidence |
 |---|---|
@@ -11,8 +11,11 @@ Alignment target: Neurocomputing manuscript v43, dated 2026-07-25.
 | Tables 2-6 and Figs. 6-8 | Metric, plotting, and validation implementations; record-level inputs remain private |
 | Four-task deployment | Evaluation protocol in the manuscript; record-level inputs remain private |
 
-The vector files under `docs/assets/figures/` are synchronized with the v43
-submission source. Website captions are outside the image files.
+The gallery retains the v44 figure assets; its captions are outside the images.
+During virtual recording, operator selection affects which samples enter the
+next training round. The reported retention statistics count candidates and
+retained samples by group. An adapter's ability to log individual decisions for
+a new run does not imply that such a history exists for the reported experiment.
 
 ## Scene-symbol mapping
 

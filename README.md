@@ -6,7 +6,7 @@
 
 Paper-facing code, configuration, and project page for:
 
-**Object-Decoupled 3D Gaussian Splatting for Structure-Constrained Data Expansion in Sparse-Demonstration Robot Learning**
+**Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation**
 
 Anonymous Authors
 
@@ -14,7 +14,7 @@ Under double-blind review
 
 [Project page](https://odgsrobot.github.io/object-decoupled-3dgs-sparse-demo/) · [Reproduction guide](docs/REPRODUCIBILITY.md) ·
 [Private-data interface](docs/DATA.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) ·
-[中文说明](README_zh-CN.md)
+[Hinge construction: walkthrough and video](docs/hinge-workflow.md) · [中文说明](README_zh-CN.md)
 
 ![Closed-loop framework](docs/assets/figures/fig01_framework_loop.svg)
 
@@ -31,8 +31,8 @@ expansion framework with three components:
    represented separately. Rigid-pose ranges and hinge parameters provide a
    low-dimensional interaction manifold for 3DGS assets.
 3. **Screened virtual rollouts.** The current policy interacts with randomized
-   virtual scenes. Candidates enter incremental training only after the
-   implemented kinematic and geometric checks and a recorded manual review.
+   virtual scenes. An operator selects task segments during recording. Selected
+   segments enter incremental training only if they also meet the automatic checks.
 
 The framework is not a new VLA architecture and does not treat arbitrary
 synthetic trajectories as valid training data.
@@ -74,7 +74,7 @@ The core modules correspond directly to the method:
 | Training-only loss terms | `regularization.py` |
 | Rigid and hinge scene states | `scene.py` |
 | Attribute-preserving Gaussian PLY split | `gaussian_ply.py` |
-| Automatic checks and manual-review provenance | `feasibility.py` |
+| Automatic checks and recording-time selection input | `feasibility.py` |
 | Screened rollout and incremental update loop | `pipeline.py` |
 | Metrics and confidence intervals | `metrics.py` |
 
@@ -147,10 +147,12 @@ tested versions are pinned in [docs/UPSTREAMS.md](docs/UPSTREAMS.md).
 
 The implemented predicate checks collision-proxy penetration, workspace and
 joint limits, target visibility, hinge limits, structural residuals, and action
-curvature. Manual review records task-stage completeness, obvious contact or
-interpenetration anomalies, and rendering or annotation failures. Passing this
-predicate means passing these implemented checks. It does not validate contact
-force, friction, or dynamic stability.
+smoothness. The operator selects clips during virtual recording for inclusion in
+the next training round, not solely for display. The grouped results give candidate
+and retained counts and separate diagnostic rates, not an automatic decision
+paired with a human decision for every candidate. Of 2,520 final-round candidates,
+2,390 were retained; 130 were not. Neither number measures operator workload.
+These checks do not validate contact force, friction, or dynamic stability.
 
 ## Release Boundary
 
@@ -165,8 +167,7 @@ libraries, PPT working files, or revision artifacts.
 
 ```bibtex
 @article{anonymous2026objectdecoupled3dgs,
-  title   = {Object-Decoupled 3D Gaussian Splatting for Structure-Constrained
-             Data Expansion in Sparse-Demonstration Robot Learning},
+  title   = {Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation},
   author  = {Anonymous Authors},
   year    = {2026},
   note    = {Manuscript under double-blind review}

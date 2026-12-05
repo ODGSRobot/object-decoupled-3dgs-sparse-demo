@@ -17,7 +17,7 @@ keywords:
   - structure-constrained data expansion
 preferred-citation:
   type: article
-  title: "Object-Decoupled 3D Gaussian Splatting for Structure-Constrained Data Expansion in Sparse-Demonstration Robot Learning"
+  title: "Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation"
   authors:
     - family-names: Authors
       given-names: Anonymous

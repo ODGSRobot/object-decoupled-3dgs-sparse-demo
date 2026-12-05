@@ -8,16 +8,16 @@
   <meta name="author" content="Anonymous Authors">
   <meta name="theme-color" content="#0b1513">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Object-Decoupled 3DGS for Structure-Constrained Data Expansion">
+  <meta property="og:title" content="Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation">
   <meta property="og:description" content="A closed loop from sparse real demonstrations to structured 3DGS scenes, screened virtual rollouts, and incremental robot learning.">
-  <title>Object-Decoupled 3DGS | Sparse-Demonstration Robot Learning</title>
+  <title>Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="assets/js/main.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    "headline": "Object-Decoupled 3D Gaussian Splatting for Structure-Constrained Data Expansion in Sparse-Demonstration Robot Learning",
+    "headline": "Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation",
     "author": [{"@type": "Person", "name": "Anonymous Authors"}],
     "dateCreated": "2026",
     "keywords": ["3D Gaussian Splatting", "robot learning", "sparse demonstrations", "data expansion"]
@@ -33,6 +33,7 @@
     <div class="nav-links" id="nav-links">
       <a href="#overview">Overview</a>
       <a href="#method">Method</a>
+      <a href="#hinge-workflow">Hinge demo</a>
       <a href="#media">Media</a>
       <a href="#results">Results</a>
       <a href="#reproducibility">Reproduce</a>
@@ -45,8 +46,8 @@
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
       <p class="venue">Neurocomputing manuscript · 2026</p>
-      <h1>Object-Decoupled 3D Gaussian Splatting</h1>
-      <p class="hero-subtitle">Structure-Constrained Data Expansion in Sparse-Demonstration Robot Learning</p>
+      <h1>Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting</h1>
+      <p class="hero-subtitle">for Rigid and Single-Hinge Object Manipulation</p>
       <p class="authors"><span>Anonymous Authors</span></p>
       <p class="affiliation">Under double-blind review</p>
       <div class="hero-actions" aria-label="Project resources">
@@ -73,7 +74,7 @@
           Sparse demonstrations leave large portions of a manipulation task unseen. Appearance-only augmentation can add images without adding task-relevant state transitions. We instead use object structure to define where virtual interaction may vary and screen every generated trajectory before it can affect policy training.
         </p>
         <p>
-          The loop begins with an initial policy trained on synchronized real top-view and wrist-view episodes. Foreground objects and background are reconstructed as separately controllable 3DGS assets, with rigid pose ranges or hinge parameters. The policy then performs closed-loop virtual rollouts under scene randomization. Only candidates that pass the implemented kinematic and geometric checks and manual review are written back for incremental training.
+          The initial policy learns from synchronized real overhead and wrist observations. In the virtual scene, a rigid object can be repositioned or a hinged link rotated about its annotated axis. The policy acts in these configurations. During recording, an operator selects task segments for the next training round. A selected segment enters training only if it also meets the automatic kinematic and geometric checks.
         </p>
       </div>
       <figure class="wide-figure">
@@ -118,7 +119,7 @@
         <div class="method-copy">
           <span class="method-number">03</span>
           <h3>Screened rollout and incremental update</h3>
-          <p>Each candidate stores its seed, source episode, policy checkpoint, sampled scene state, check values, and review outcome. A trajectory enters the expanded set only when all automatic checks and the manual review pass. Rejected candidates remain in the provenance log.</p>
+          <p>The operator selects usable motion as it is recorded, not in a second review of automatically passing trajectories. Selection determines which clips can enter incremental training. Retention counts each candidate trajectory sample once. The reported records give candidate and retained totals by task, method, round and seed, together with criterion-specific diagnostic rates. They do not give paired operator and automatic decisions for every candidate.</p>
           <a class="text-link repo-link" href="../src/odgs_sparse_demo/pipeline.py" data-repo-path="blob/main/src/odgs_sparse_demo/pipeline.py">Inspect Algorithm 1 implementation</a>
         </div>
         <div class="criterion-list" aria-label="Implemented screening criteria">
@@ -129,7 +130,7 @@
           <span>Hinge range</span>
           <span>Structural residual</span>
           <span>Action smoothness</span>
-          <span>Manual review</span>
+          <span>Selection during recording</span>
         </div>
       </article>
     </section>
@@ -145,8 +146,23 @@
       </figure>
       <figure class="wide-figure">
         <img class="zoomable" src="assets/figures/fig05_structured_asset_construction.svg" alt="Hinge-axis alignment and staged medicine-box and microwave asset construction">
-        <figcaption>Medicine-box and microwave assets are split into moving and fixed parts around calibrated hinge references.</figcaption>
+        <figcaption>Medicine-box and microwave assets separate the moving link from the fixed housing using an annotated hinge reference.</figcaption>
       </figure>
+    </section>
+
+    <section class="section" id="hinge-workflow">
+      <div class="section-heading">
+        <p class="eyebrow">Asset preparation</p>
+        <h2>How the medicine-box lid gets its hinge</h2>
+      </div>
+      <figure class="wide-figure">
+        <video controls playsinline preload="none" width="920" height="500" style="display:block;width:100%;height:auto" poster="assets/media/odgs/hinge-construction.jpg" aria-label="Four-step geometric replay of the medicine-box hinge">
+          <source src="assets/media/odgs/hinge-construction.mp4" type="video/mp4">
+          <a href="assets/media/odgs/hinge-construction.mp4">Download the silent, captioned replay</a>.
+        </video>
+        <figcaption>A vision-language model suggests the hinge line on an image; a person can supply that cue instead. With the landmarks in the object frame, the program splits the Gaussians, builds collision meshes and attaches both representations to the links of an Isaac Sim revolute joint. Hiding the mesh does not turn off collisions.</figcaption>
+      </figure>
+      <p>This replay uses the medicine-box geometry. For the rendered robot interaction, see the <a href="#media">rollout footage</a>. The <a href="https://github.com/ODGSRobot/object-decoupled-3dgs-sparse-demo/blob/main/docs/hinge-workflow.md">illustrated walkthrough and transcript</a> describes all four steps.</p>
     </section>
 
     <section class="section media-section" id="media">
@@ -174,8 +190,8 @@
         </figure>
       </div>
       <figure class="wide-figure multiview-figure">
-        <img class="zoomable" src="assets/figures/fig09_real_virtual_multiview_alignment.svg" alt="Aligned real top and wrist views with virtual top wrist and third-person views">
-        <figcaption>Real and virtual observations preserve the articulation state and manipulation region across viewpoints.</figcaption>
+        <img class="zoomable" src="assets/figures/fig09_real_virtual_multiview_alignment.svg" alt="Real and virtual views of corresponding task stages for the medicine box and microwave">
+        <figcaption>Real and virtual views show corresponding task stages. They are not pixel-registered observations or independent measurements of hinge angle.</figcaption>
       </figure>
     </section>
 
@@ -198,14 +214,14 @@
         </figure>
         <figure>
           <img class="zoomable" src="assets/figures/fig07_multitask_rollout_acceptance.svg" alt="Accepted virtual rollout ratio over iteration rounds for three tasks">
-          <figcaption><strong>Rollout acceptance.</strong> The final round retains 2390 of 2520 generated candidates after the recorded screening process.</figcaption>
+          <figcaption><strong>Final rollout retention.</strong> Of 2,520 candidate trajectory samples in the last round, 2,390 entered training (94.8%). This is the combined retention rate, not the pass rate of either selection or automatic checks alone.</figcaption>
         </figure>
         <figure>
           <img class="zoomable" src="assets/figures/fig08_multitask_action_smoothness.svg" alt="Action smoothness over iteration rounds for three tasks">
           <figcaption><strong>Action smoothness.</strong> Values are temporal means of squared second-order executed-action differences. Lower is smoother; intervals are computed over five seed means rather than trial labels.</figcaption>
         </figure>
       </div>
-      <p class="boundary-note"><strong>Interpretation boundary.</strong> Rollout acceptance certifies only the implemented kinematic and geometric checks plus manual review. It is not a measurement of contact force, friction, or dynamic stability.</p>
+      <p class="boundary-note"><strong>Scope of the checks.</strong> Retained samples met the implemented geometric and kinematic conditions and were selected during recording. Contact force, friction and dynamic stability were not measured.</p>
     </section>
 
     <section class="section reproduce-section" id="reproducibility">
@@ -237,8 +253,7 @@ ruff check src scripts tests integrations</code></pre>
       </div>
       <div class="citation-block">
         <pre id="bibtex"><code>@article{anonymous2026objectdecoupled3dgs,
-  title  = {Object-Decoupled 3D Gaussian Splatting for Structure-Constrained
-            Data Expansion in Sparse-Demonstration Robot Learning},
+  title  = {Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation},
   author = {Anonymous Authors},
   year   = {2026},
   note   = {Manuscript under double-blind review}
