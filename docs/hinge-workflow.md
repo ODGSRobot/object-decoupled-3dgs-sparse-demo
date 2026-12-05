@@ -6,7 +6,7 @@
 
 ### 1. Mark the hinge
 
-For the medicine box and microwave, a large vision-language model suggested the hinge line in an image of the object. A person can mark the line instead. The geometric input to the program is expressed in the object's reconstruction frame: two points on the hinge define its axis, their midpoint is the pivot, and a third, off-axis point specifies which plane through the line separates the parts. An image line by itself does not specify a three-dimensional cutting plane.
+For the medicine box and microwave, a large vision-language model suggested the hinge line in an image of the object. A person can mark the line instead. Only this initial cue differs; after it is supplied, the same program handles the remaining asset preparation automatically. The geometric input to the program is expressed in the object's reconstruction frame: two points on the hinge define its axis, their midpoint is the pivot, and a third, off-axis point specifies which plane through the line separates the parts. An image line by itself does not specify a three-dimensional cutting plane.
 
 ### 2. Separate the housing and the moving link
 
