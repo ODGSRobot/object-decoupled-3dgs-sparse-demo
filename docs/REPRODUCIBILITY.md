@@ -57,12 +57,12 @@ python scripts/record_run_manifest.py \
 
 ## 5. Build object-decoupled scene assets
 
-1. Calibrate multiview cameras and generate instance masks.
-2. Train foreground-object and completed-background 3DGS assets.
+1. Estimate multiview camera poses and assign consistent instance labels to the masks.
+2. Train Gaussian identity features, extract the target group and complete the exposed background.
 3. Normalize each object in a local reference frame.
 4. For hinged objects, annotate the axis, center, and lower and upper limits.
 5. Split the Gaussian PLY while retaining all 3DGS fields.
-6. Use pinned 3DGRUT to export visible assets and collision proxies.
+6. Export the Gaussian asset with 3DGRUT. Build a collision mesh from each part's filtered centers.
 7. Assemble rigid and revolute-joint assets in Isaac Sim and verify units.
 
 The PLY splitter is provided in `scripts/split_gaussian_asset.py`; the hinge
@@ -93,7 +93,13 @@ It does not establish contact-force, friction, or dynamic-stability validity.
 
 ## 7. Evaluate without cross-batch mixing
 
-Run the four-task deployment, three-task method comparison, intensity scan, and
-four-task paired ablation as separate batches. Keep seeds, task membership,
-denominators, and aggregation units explicit. Do not pool the 86.3%, 84.8%, and
-84.4% results because they answer different questions.
+In Table 5, aggregate final-round counts by method over three tasks and five
+seeds (20 trials per group). Report 95% Wilson intervals for the proportions
+and sample standard deviations over the 15 group means for steps and smoothness.
+
+In Table 6, group the complete policy's deployment trials by task and seed.
+The four tasks have 12, 12, 8 and 10 trials per seed, respectively. Pooling
+successes gives 178/210 (84.8%); giving the 20 group rates equal weight
+yields 84.375% (84.4%). Both summaries use the same trials. Wilson intervals
+apply to the task and pooled trial proportions. See [the data interface](DATA.md)
+for the aggregation utility. The intensity scan is a separate evaluation.

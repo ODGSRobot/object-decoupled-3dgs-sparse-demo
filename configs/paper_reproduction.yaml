@@ -1,22 +1,23 @@
-schema_version: 2
-manuscript_alignment: Neurocomputing R1 (2026-12-06)
+schema_version: 3
+manuscript_alignment: Neurocomputing R1
 
 evaluation:
   control_frequency_hz: 30
   seeds: [0, 1, 2, 3, 4]
   deployment_batch:
-    tasks: [pick-place, medicine-box operation, microwave opening, multistep retrieval]
+    policy: complete
+    tasks: [pick-and-place, box/cabinet opening, microwave opening, multistep retrieval]
+    trials_per_task_per_seed: [12, 12, 8, 10]
     trials: 210
     aggregation: trial-weighted
+    secondary_summary: equal-weight mean of 20 task-by-seed rates from the same trials
+    interval: 95% Wilson for each pooled trial proportion
   method_comparison_batch:
-    tasks: [pick-place, microwave opening, multistep retrieval]
+    tasks: [pick-and-place, microwave opening, multistep retrieval]
+    trials_per_task_per_seed: 20
     trials_per_method: 300
     aggregation: trial-weighted
-  ablation_batch:
-    tasks: [pick-place, medicine-box operation, microwave opening, multistep retrieval]
-    task_seed_cells: 20
-    aggregation: unweighted macro mean over paired task-by-seed cells
-  excluded_tasks: [drawer opening]
+    interval: 95% Wilson per method
 
 policy_training:
   base_model: nvidia/GR00T-N1.7-3B
@@ -61,11 +62,8 @@ rollout_screening:
     structural_translation_residual_m_max: 0.010
     structural_rotation_residual_deg_max: 5.0
     normalized_action_second_difference_max: 0.20
-  manual_review:
-    - task-stage completeness
-    - obvious interpenetration or contact anomaly
-    - rendering or annotation failure
-  accepted_only_if: all automatic checks pass and manual review passes
+  recording_time_selection: operator selects a usable segment containing the target stage
+  accepted_only_if: the candidate is selected during recording and passes all automatic checks
   not_validated:
     - contact force
     - friction

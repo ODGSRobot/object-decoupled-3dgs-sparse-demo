@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from .metrics import deployment_summary
+
 
 @dataclass(frozen=True)
 class CsvSchema:
@@ -101,27 +103,6 @@ SCHEMAS = (
             "incremental_success_rate_pct",
         ),
     ),
-    CsvSchema(
-        "table5_real_robot_trial_summary.csv",
-        ("task", "method", "seed_count", "trial_count", "success_count", "success_rate_pct"),
-    ),
-    CsvSchema(
-        "table6_ablation_statistics.csv",
-        (
-            "ablation_config",
-            "success_rate_macro_pct",
-            "success_delta",
-            "smoothness_delta",
-            "task_count",
-            "seed_count",
-            "task_seed_units",
-            "ci95",
-            "p_value",
-            "test",
-            "drawer_excluded",
-            "aggregation",
-        ),
-    ),
 )
 
 
@@ -173,18 +154,12 @@ def validate_directory(data_dir: Path) -> dict[str, list[str]]:
             tolerance=0.051,
         )
 
-    for filename in ("real_robot_trials.csv", "table5_real_robot_trial_summary.csv"):
-        path = data_dir / filename
-        if path.exists():
-            frame = pd.read_csv(path)
-            if "task" in frame:
-                forbidden = (
-                    frame["task"].astype(str).str.contains("drawer|抽屉", case=False, regex=True)
-                )
-                if bool(forbidden.any()):
-                    report.setdefault(filename, []).append(
-                        "drawer task is outside the current manuscript evaluation scope"
-                    )
+    filename = "real_robot_trials.csv"
+    if filename not in report:
+        try:
+            deployment_summary(pd.read_csv(data_dir / filename))
+        except ValueError as err:
+            report[filename] = [str(err)]
     return report
 
 

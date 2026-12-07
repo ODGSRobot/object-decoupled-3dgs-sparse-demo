@@ -68,7 +68,7 @@ class FeasibilityTest(unittest.TestCase):
         self.assertTrue(decision.accepted)
         self.assertEqual(decision.rejection_reason, "")
 
-    def test_manual_review_can_reject_an_automatic_pass(self) -> None:
+    def test_unselected_clip_is_not_retained_when_automatic_checks_pass(self) -> None:
         base = _measurement()
         measurement = CandidateMeasurement(
             candidate_id=base.candidate_id,

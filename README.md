@@ -10,7 +10,7 @@ Paper-facing code, configuration, and project page for:
 
 Anonymous Authors
 
-Under double-blind review
+Under review
 
 [Project page](https://odgsrobot.github.io/object-decoupled-3dgs-sparse-demo/) · [Reproduction guide](docs/REPRODUCIBILITY.md) ·
 [Private-data interface](docs/DATA.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) ·
@@ -27,15 +27,12 @@ expansion framework with three components:
 1. **Sparse-demonstration policy learning.** The released GR00T N1.7 model is
    fine-tuned with two training-only sequence regularizers. Model architecture,
    action sampling, and inference cost remain unchanged.
-2. **Object-decoupled structural scenes.** Foreground objects and background are
-   represented separately. Rigid-pose ranges and hinge parameters provide a
-   low-dimensional interaction manifold for 3DGS assets.
+2. **Object-decoupled scenes.** Multiview instance labels supervise an identity
+   feature for each Gaussian. After extracting an object, we complete the
+   exposed background. Rigid poses and hinge angles control the edits.
 3. **Screened virtual rollouts.** The current policy interacts with randomized
    virtual scenes. An operator selects task segments during recording. Selected
    segments enter incremental training only if they also meet the automatic checks.
-
-The framework is not a new VLA architecture and does not treat arbitrary
-synthetic trajectories as valid training data.
 
 ## Reported Results
 
@@ -45,12 +42,15 @@ The release preserves the distinct denominators used by the manuscript:
 |---|---:|---|
 | Three-task method comparison | 259/300, 86.3% | Trial-weighted over five seeds |
 | Sparse-only comparator | 226/300, 75.3% | Same three-task batch |
-| Four-task real deployment | 178/210, 84.8% | Separate trial-weighted batch |
-| Four-task ablation | 84.4% | Macro mean over 20 paired task-by-seed cells |
+| Structure-free scene augmentation | 243/300, 81.0% | Same three-task comparison |
+| Random augmentation | 221/300, 73.7% | Same three-task comparison |
+| Four-task deployment of the complete policy | 178/210, 84.8% pooled; 84.4% equal-weight | Two summaries of the same 210 trials across 20 task-by-seed groups |
 | Final virtual-rollout acceptance | 2390/2520, 94.8% | Three-task final iteration |
-| Object-decoupled 3DGS | 27.68 PSNR, 0.895 SSIM, 0.110 LPIPS | Unweighted mean over 9 scenes and 69 held-out views |
+| Object-decoupled 3DGS | 27.68 dB PSNR, 0.895 SSIM, 0.110 LPIPS | Equal weight per scene; 9 scenes, 69 held-out views |
 
-These batches are intentionally not pooled. Record-level experimental files are
+Table 6 covers pick-and-place, box/cabinet opening, microwave opening and
+multistep retrieval. Table 5 compares methods on the three tasks other than
+box/cabinet opening. Record-level experimental files are
 not part of the public repository. The manuscript defines the evaluation
 protocol and aggregation units; [docs/DATA.md](docs/DATA.md) describes the
 private-data interface expected by the optional validation utilities.
@@ -158,7 +158,7 @@ These checks do not validate contact force, friction, or dynamic stability.
 
 This repository contains source code, resolved configuration, vector manuscript
 figures, and compressed demonstration GIFs. It does not include record-level
-robot trials, rollout logs, reconstruction measurements, ablation records,
+robot trials, rollout logs, reconstruction measurements,
 identifiable raw laboratory video, pretrained or fine-tuned model weights,
 licensed upstream source trees, Word or LaTeX submission files, EndNote
 libraries, PPT working files, or revision artifacts.
@@ -170,7 +170,7 @@ libraries, PPT working files, or revision artifacts.
   title   = {Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation},
   author  = {Anonymous Authors},
   year    = {2026},
-  note    = {Manuscript under double-blind review}
+  note    = {Manuscript under review}
 }
 ```
 

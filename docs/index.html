@@ -49,7 +49,7 @@
       <h1>Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting</h1>
       <p class="hero-subtitle">for Rigid and Single-Hinge Object Manipulation</p>
       <p class="authors"><span>Anonymous Authors</span></p>
-      <p class="affiliation">Under double-blind review</p>
+      <p class="affiliation">Under review</p>
       <div class="hero-actions" aria-label="Project resources">
         <a class="button button-primary" href="#overview">Read overview</a>
         <a class="button button-secondary repo-link" href="../" data-repo-path="">Code</a>
@@ -67,7 +67,7 @@
     <section class="section section-intro" id="overview">
       <div class="section-heading">
         <p class="eyebrow">Overview</p>
-        <h2>Expand structure-constrained support, not just the sample count</h2>
+        <h2>Collect new actions by changing object poses and hinge angles</h2>
       </div>
       <div class="abstract-grid">
         <p class="lead">
@@ -106,7 +106,7 @@
         <div class="method-copy">
           <span class="method-number">02</span>
           <h3>Object-decoupled structural 3DGS</h3>
-          <p>Objects and completed background are modeled separately in a common scene frame. Local object frames, rigid-pose ranges, hinge axes, centers, and angle limits expose task-relevant degrees of freedom while preserving view synthesis and object ownership.</p>
+          <p>During reconstruction, multiview instance labels teach the model which Gaussians belong to each object. After extracting the target, we fill in the background it covered. In the simulator, the object can be moved as a whole or its lid or door can rotate about a marked hinge.</p>
           <a class="text-link repo-link" href="../src/odgs_sparse_demo/scene.py" data-repo-path="blob/main/src/odgs_sparse_demo/scene.py">Inspect structural-state code</a>
         </div>
         <figure>
@@ -119,7 +119,7 @@
         <div class="method-copy">
           <span class="method-number">03</span>
           <h3>Screened rollout and incremental update</h3>
-          <p>The operator selects usable motion as it is recorded, not in a second review of automatically passing trajectories. Selection determines which clips can enter incremental training. Retention counts each candidate trajectory sample once. The reported records give candidate and retained totals by task, method, round and seed, together with criterion-specific diagnostic rates. They do not give paired operator and automatic decisions for every candidate.</p>
+          <p>The operator selects task segments during virtual recording. Selected segments that pass the automatic checks enter incremental training. We count each candidate once. The records give joint retention by task, method, round and seed, plus criterion-specific diagnostics. Separate selection and automatic pass totals were not recorded.</p>
           <a class="text-link repo-link" href="../src/odgs_sparse_demo/pipeline.py" data-repo-path="blob/main/src/odgs_sparse_demo/pipeline.py">Inspect Algorithm 1 implementation</a>
         </div>
         <div class="criterion-list" aria-label="Implemented screening criteria">
@@ -191,7 +191,7 @@
       </div>
       <figure class="wide-figure multiview-figure">
         <img class="zoomable" src="assets/figures/fig09_real_virtual_multiview_alignment.svg" alt="Real and virtual views of corresponding task stages for the medicine box and microwave">
-        <figcaption>Real and virtual views show corresponding task stages. They are not pixel-registered observations or independent measurements of hinge angle.</figcaption>
+        <figcaption>Real and simulated views are grouped by task stage: hinge motion and completion of opening. Each camera shows the interaction from its own viewpoint.</figcaption>
       </figure>
     </section>
 
@@ -207,6 +207,8 @@
         <div><strong>0.110</strong><span>scene-mean LPIPS<br>69 held-out views</span></div>
       </div>
 
+      <p class="boundary-note"><strong>Three-task comparison (Table 5).</strong> Each method ran 300 trials. The complete policy succeeded in 259, structure-free scene augmentation in 243, sparse-only training in 226 and random augmentation in 221.</p>
+      <p class="boundary-note"><strong>Four-task deployment (Table 6).</strong> The complete policy achieved 53/60 in pick-and-place, 52/60 in box/cabinet opening, 33/40 in microwave opening and 40/50 in multistep retrieval. Pooling these trials gives 178/210 (84.8%). Weighting the 20 task-by-seed rates equally gives 84.4% for the same trials.</p>
       <div class="result-figure-stack">
         <figure>
           <img class="zoomable" src="assets/figures/fig06_multitask_success_iterations.svg" alt="Task success over iteration rounds for three manipulation tasks">
@@ -214,7 +216,7 @@
         </figure>
         <figure>
           <img class="zoomable" src="assets/figures/fig07_multitask_rollout_acceptance.svg" alt="Accepted virtual rollout ratio over iteration rounds for three tasks">
-          <figcaption><strong>Final rollout retention.</strong> Of 2,520 candidate trajectory samples in the last round, 2,390 entered training (94.8%). This is the combined retention rate, not the pass rate of either selection or automatic checks alone.</figcaption>
+          <figcaption><strong>Final rollout retention.</strong> In the last round, 2,390 of 2,520 candidate trajectories met both admission conditions (94.84%): selection during recording and passage of the automatic checks.</figcaption>
         </figure>
         <figure>
           <img class="zoomable" src="assets/figures/fig08_multitask_action_smoothness.svg" alt="Action smoothness over iteration rounds for three tasks">
@@ -256,7 +258,7 @@ ruff check src scripts tests integrations</code></pre>
   title  = {Closed-Loop Data Expansion with Object-Decoupled 3D Gaussian Splatting for Rigid and Single-Hinge Object Manipulation},
   author = {Anonymous Authors},
   year   = {2026},
-  note   = {Manuscript under double-blind review}
+  note   = {Manuscript under review}
 }</code></pre>
         <button class="copy-button" type="button" data-copy-target="bibtex">Copy BibTeX</button>
       </div>

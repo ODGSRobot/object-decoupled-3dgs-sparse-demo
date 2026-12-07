@@ -25,7 +25,7 @@ release_boundary:
     - resolved experiment configuration
     - vector manuscript figures and compressed demonstration GIFs
   excluded:
-    - record-level robot trials, rollout logs, reconstruction measurements, and ablation records
+    - record-level robot trials, rollout logs, and reconstruction measurements
     - identifiable raw laboratory video
     - licensed upstream source trees
     - pretrained and fine-tuned checkpoints

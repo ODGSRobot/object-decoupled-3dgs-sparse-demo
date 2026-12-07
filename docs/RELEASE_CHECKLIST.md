@@ -17,12 +17,11 @@ release-control document, not an experimental claim.
 
 - Raw laboratory videos or other identifiable recordings.
 - Record-level robot trials, virtual rollout logs, reconstruction
-  measurements, structure-error records, and ablation records.
+  measurements and structure-error records.
 - Pretrained and fine-tuned checkpoints, licensed upstream source trees, and
   locally installed simulator assets.
 - Word and LaTeX manuscripts, EndNote libraries, PPT working files, revision
   notes, temporary outputs, and unrelated projects.
-- Drawer-task records, which are outside the current evaluation scope.
 
 ## Validation Before Push
 

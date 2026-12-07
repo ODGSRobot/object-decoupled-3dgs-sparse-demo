@@ -30,6 +30,8 @@ ZERO_VIOLATION_THRESHOLDS = {key: 0.0 for key in CRITERION_ORDER}
 
 @dataclass(frozen=True)
 class CandidateMeasurement:
+    """The legacy manual_review_passed field records selection during recording."""
+
     candidate_id: str
     round_index: int
     seed: int
@@ -132,7 +134,7 @@ def evaluate_candidate(
     thresholds: Mapping[str, float] | None = None,
     criterion_order: Sequence[str] = CRITERION_ORDER,
 ) -> FeasibilityDecision:
-    """Apply automatic checks followed by the recorded manual review."""
+    """Combine automatic checks with the operator's existing recording-time selection."""
     if thresholds is None:
         thresholds = ZERO_VIOLATION_THRESHOLDS
     missing_measurements = [key for key in criterion_order if key not in measurement.violations]

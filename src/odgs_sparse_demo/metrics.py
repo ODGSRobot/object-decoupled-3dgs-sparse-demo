@@ -4,6 +4,49 @@ import math
 from collections.abc import Iterable, Sequence
 
 import numpy as np
+import pandas as pd
+
+DEPLOYMENT_TASKS = {
+    "pick-and-place": "拾取放置",
+    "box/cabinet opening": "开箱/开柜",
+    "microwave opening": "开微波炉",
+    "multistep retrieval": "多步骤取放",
+}
+
+
+def deployment_summary(frame: pd.DataFrame) -> dict:
+    """Summarize one complete-policy deployment batch with a common set of seeds."""
+    required = ["task", "method", "seed", "trial_id", "success"]
+    if not set(required) <= set(frame) or frame[required].isna().any().any():
+        raise ValueError("missing trial identifiers or outcomes")
+    df = frame[required].copy()
+    df["task"] = df.task.str.strip().str.lower().replace(
+        {label: name for name, label in DEPLOYMENT_TASKS.items()}
+    )
+    if set(df.task) != set(DEPLOYMENT_TASKS):
+        raise ValueError("expected the four deployment task labels")
+    if df.method.nunique() != 1 or df.method.iloc[0] not in ("Ours", "Complete framework"):
+        raise ValueError("expected a single complete-policy batch")
+    df["trial_id"] = df.trial_id.astype(str).str.strip()
+    if df.trial_id.eq("").any() or df.duplicated(["task", "seed", "trial_id"]).any():
+        raise ValueError("empty or duplicate trial ID within a task and seed")
+    if not df.success.isin((0, 1)).all():
+        raise ValueError("success must be 0 or 1")
+    rates = df.groupby(["task", "seed"], observed=True).success.mean()
+    if len(rates) != df.seed.nunique() * len(DEPLOYMENT_TASKS):
+        raise ValueError("all tasks must have the same seed set")
+
+    def pooled(outcomes: pd.Series) -> dict:
+        k, n = int(outcomes.sum()), len(outcomes)
+        return {"successes": k, "trials": n, "rate_pct": success_rate(k, n),
+                "wilson_95_pct": wilson_ci(k, n)}
+
+    return {
+        "tasks": {t: pooled(df.loc[df.task == t, "success"]) for t in DEPLOYMENT_TASKS},
+        "pooled": pooled(df.success),
+        "task_seed_groups": len(rates),
+        "equal_weight_rate_pct": 100 * float(rates.mean()),
+    }
 
 
 def success_rate(successes: int, trials: int) -> float:
